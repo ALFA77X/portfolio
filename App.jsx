@@ -141,7 +141,19 @@ export default function App() {
         <section id="contact">
           <h2>Let’s build together</h2>
           <p>I welcome startup collaborations, AI/ML and data science opportunities, research, speaking, community engagements and technology partnerships.</p>
-          <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <form className="contact-form" action={`https://formsubmit.co/${EMAIL}`} method="POST">
+            <input type="hidden" name="_subject" value="New message from your portfolio" />
+            <input type="hidden" name="_template" value="table" />
+            <label htmlFor="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
+            <label htmlFor="contact-email">Your email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+            <label htmlFor="contact-message">Your message</label>
+            <textarea id="contact-message" name="message" rows="6" placeholder="Tell me what you have in mind..." required />
+            <button className="btn" type="submit">Send message</button>
+            <p className="form-note">Your message will be sent to my email. The first submission may ask me to verify the form by email.</p>
+          </form>
+          <p className="contact-email">Or email me directly: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           <ul className="chips">{Object.entries(LINKS).map(([k, u]) => <li key={k}>{u ? <a href={u} target="_blank" rel="noreferrer">{k}</a> : `${k} (link coming soon)`}</li>)}</ul>
         </section>
       </main>
