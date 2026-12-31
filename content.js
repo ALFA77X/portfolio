@@ -1,5 +1,6 @@
 // Edit your details here.
-export const PHOTO = '/amillia-cutout.webp' // transparent cut-out portrait in /public
+import PHOTO from './amillia-cutout.webp'
+export { PHOTO }
 export const EMAIL = 'rehanamillia@gmail.com'
 export const LINKS = { LinkedIn: 'https://www.linkedin.com/in/amillia-rehan-05b3b72b7/', GitHub: 'https://github.com/ALFA77X', Instagram: 'https://www.instagram.com/arc_angello_corelli/' } // paste full https:// URLs
 
